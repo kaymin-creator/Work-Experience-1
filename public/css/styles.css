@@ -267,7 +267,7 @@ img {
 }
 
 .hero-media {
-  width: 600px;
+  max-width: 600px;
   flex-shrink: 0;
 }
 
@@ -415,7 +415,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -764,8 +764,27 @@ img {
     font-size: 30px;
   }
 
+  .site-header--home .nav-links a {
+    padding: 0px;
+    font-size: 50%;
+    margin: 0 3px;
+  }
+
+  .logo {
+    font-size: 75%;
+  }
+
+  .logo-mark {
+    width: 24px;
+    height: 24px;
+  }
+
   .section {
     padding: 64px 0;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
   }
 
   .feature-row {
@@ -778,8 +797,10 @@ img {
     order: 0;
   }
 
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .playbook-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .contact-layout {
@@ -797,6 +818,30 @@ img {
     font-size: 34px;
   }
 
+  .site-header--home .nav-links a {
+    white-space: nowrap;
+  }
+
+  .site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 100px;
+    flex-direction: column;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .logo {
+    font-size: 100%;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
   }
@@ -808,4 +853,5 @@ img {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
 }
