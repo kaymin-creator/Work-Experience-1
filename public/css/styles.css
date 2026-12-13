@@ -680,6 +680,14 @@ img {
   color: #b3261e;
 }
 
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-aside {
   background: var(--white);
   border: 1px solid var(--line);
