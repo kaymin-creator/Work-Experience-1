@@ -74,7 +74,7 @@ img {
   max-width: 100%;
 }
 
-.container {
+.site--header .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -144,7 +144,7 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
-.site-header .container {
+.site-header--home .container {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -153,7 +153,7 @@ img {
   min-height: 82px;
 }
 
-.logo {
+.site-header--home .logo {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -267,8 +267,9 @@ img {
 }
 
 .hero-media {
-  max-width: 600px;
-  flex-shrink: 0;
+  flex: 0 1 600px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-image {
@@ -423,7 +424,7 @@ img {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 28px;
 }
 
@@ -755,6 +756,25 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1000px) {
+  .site-header--home .container { 
+    flex-wrap: wrap; 
+  }
+  .site-header--home nav { 
+    width: 100%; 
+  }
+  .site-header--home .nav-links { 
+    flex-wrap: wrap; 
+    gap: 8px 16px; 
+  }
+  .site-header--home .nav-links li { 
+    min-width: 0; 
+  }
+  .site-header--home .nav-links a { 
+    white-space: normal; 
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -768,15 +788,6 @@ img {
     padding: 0px;
     font-size: 50%;
     margin: 0 3px;
-  }
-
-  .logo {
-    font-size: 75%;
-  }
-
-  .logo-mark {
-    width: 24px;
-    height: 24px;
   }
 
   .section {
@@ -798,9 +809,7 @@ img {
   }
 
   .playbook-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+    grid-template-columns: 1fr;
   }
 
   .contact-layout {
@@ -822,28 +831,20 @@ img {
     white-space: nowrap;
   }
 
-  .site-header .container {
+  .site-header--home .container {
     display: flex;
     flex-wrap: wrap;
     min-height: 100px;
     flex-direction: column;
   }
 
-  .container {
-    padding: 10px;
-  }
-
-  .logo {
+  .site-header--home .logo {
     font-size: 100%;
   }
 
-  .logo-mark {
+  .site-header--home .logo-mark {
     width: 34px;
     height: 34px;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
   }
 
   .cta-body {
