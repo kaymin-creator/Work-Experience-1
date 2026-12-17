@@ -267,8 +267,9 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  flex: 0 1 600px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-image {
@@ -755,6 +756,29 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1000px) {
+  .site-header--home .container { 
+    flex-wrap: wrap; 
+  }
+  .site-header--home nav { 
+    width: 100%; 
+  }
+  .site-header--home .nav-links { 
+    flex-wrap: wrap; 
+    gap: 8px 16px; 
+  }
+  .site-header--home .nav-links li { 
+    min-width: 0; 
+  }
+  .site-header--home .nav-links a { 
+    white-space: normal; 
+  }
+
+  .site-header--home .container {
+    padding: 12px 24px;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -764,8 +788,25 @@ img {
     font-size: 30px;
   }
 
+  .site-header--home .container {
+    padding: 8px 24px;
+  }
+
+  .site-header--home .nav-links a {
+    margin: 0 3px;
+  }
+
   .section {
     padding: 64px 0;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+
+  .hero-media {
+    flex: 0 1 auto;
+    width: 100%;
   }
 
   .feature-row {
@@ -778,8 +819,8 @@ img {
     order: 0;
   }
 
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .playbook-grid {
+    grid-template-columns: 1fr;
   }
 
   .contact-layout {
@@ -797,8 +838,24 @@ img {
     font-size: 34px;
   }
 
-  .card-grid {
-    grid-template-columns: 1fr;
+  .site-header--home .nav-links a {
+    white-space: nowrap;
+  }
+
+  .site-header--home .container {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 100px;
+    flex-direction: column;
+  }
+
+  .site-header--home .logo {
+    font-size: 100%;
+  }
+
+  .site-header--home .logo-mark {
+    width: 34px;
+    height: 34px;
   }
 
   .cta-body {
@@ -808,4 +865,5 @@ img {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+
 }
