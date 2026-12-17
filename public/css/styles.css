@@ -74,7 +74,7 @@ img {
   max-width: 100%;
 }
 
-.site--header .container {
+.container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -773,6 +773,10 @@ img {
   .site-header--home .nav-links a { 
     white-space: normal; 
   }
+
+  .site-header--home .container {
+    padding: 12px 24px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -784,8 +788,11 @@ img {
     font-size: 30px;
   }
 
+  .site-header--home .container {
+    padding: 8px 24px;
+  }
+
   .site-header--home .nav-links a {
-    padding: 0px;
     font-size: 50%;
     margin: 0 3px;
   }
@@ -796,6 +803,11 @@ img {
 
   .hero-inner {
     flex-direction: column-reverse;
+  }
+
+  .hero-media {
+    flex: 0 1 auto;
+    width: 100%;
   }
 
   .feature-row {
