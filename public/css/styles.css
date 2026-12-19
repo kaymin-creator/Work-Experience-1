@@ -1,5 +1,19 @@
 /* Calico Media marketing site */
 
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-700.woff2") format("woff2");
+  font-weight: 700; 
+  font-display: swap;
+}
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -267,7 +281,7 @@ img {
 }
 
 .hero-media {
-  max-width: 600px;
+  width: 600px;
   flex-shrink: 0;
 }
 
@@ -764,27 +778,8 @@ img {
     font-size: 30px;
   }
 
-  .site-header--home .nav-links a {
-    padding: 0px;
-    font-size: 50%;
-    margin: 0 3px;
-  }
-
-  .logo {
-    font-size: 75%;
-  }
-
-  .logo-mark {
-    width: 24px;
-    height: 24px;
-  }
-
   .section {
     padding: 64px 0;
-  }
-
-  .hero-inner {
-    flex-direction: column-reverse;
   }
 
   .feature-row {
@@ -797,10 +792,8 @@ img {
     order: 0;
   }
 
-  .playbook-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .contact-layout {
@@ -818,30 +811,6 @@ img {
     font-size: 34px;
   }
 
-  .site-header--home .nav-links a {
-    white-space: nowrap;
-  }
-
-  .site-header .container {
-    display: flex;
-    flex-wrap: wrap;
-    min-height: 100px;
-    flex-direction: column;
-  }
-
-  .container {
-    padding: 10px;
-  }
-
-  .logo {
-    font-size: 100%;
-  }
-
-  .logo-mark {
-    width: 34px;
-    height: 34px;
-  }
-
   .card-grid {
     grid-template-columns: 1fr;
   }
@@ -853,5 +822,4 @@ img {
   .footer-grid {
     grid-template-columns: 1fr;
   }
-
 }
