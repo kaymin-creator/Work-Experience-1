@@ -1,5 +1,15 @@
+const formLoadedAt = Date.now();
+const data = {
+  website,
+  formLoadedAt,
+};
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+
+const elapsedMs = Date.now() - Number(formLoadedAt);
+if (elapsedMs < 3000) {
+  return res.json({ ok: true });
+}
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
