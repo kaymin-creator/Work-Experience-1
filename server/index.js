@@ -14,9 +14,11 @@ app.post('/contact', (req, res) => {
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
   const website = (req.body.website || '').trim();
+  const elapsedMs = Date.now() - Number(req.body.formLoadedAt);
+  const honeypotFilled = Boolean(req.body.website);
 
-  if (website) {
-    return res.json({ok: true})
+  if (honeypotFilled || !Number.isFinite(elapsedMs) || elapsedMs < 3000) {
+    return res.json({ ok: true });
   }
   
   if (!name || !email || !message) {
