@@ -31,9 +31,3 @@ app.listen(PORT, () => {
   console.log(`Calico Media site running at http://localhost:${PORT}`);
 });
 
-const elapsedMs = Date.now() - Number(req.body.formLoadedAt);
-const honeypotFilled = Boolean(req.body.website);
-
-if (honeypotFilled || !Number.isFinite(elapsedMs) || elapsedMs < 3000) {
-  return res.json({ ok: true });
-}
