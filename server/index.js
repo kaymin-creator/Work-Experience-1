@@ -13,7 +13,6 @@ app.post('/contact', (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
-  const website = (req.body.website || '').trim();
   const elapsedMs = Date.now() - Number(req.body.formLoadedAt);
   const honeypotFilled = Boolean(req.body.website);
 
