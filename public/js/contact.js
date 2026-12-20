@@ -1,13 +1,11 @@
-const formLoadedAt = Date.now();
-const data = {
-  website,
-  formLoadedAt,
-};
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+const formLoadedAt = Date.now();
 
-const elapsedMs = Date.now() - Number(formLoadedAt);
-if (elapsedMs < 3000) {
+const elapsedMs = Date.now() - Number(req.body.formLoadedAt);
+const honeypotFilled = Boolean(req.body.website);
+
+if (honeypotFilled || !Number.isFinite(elapsedMs) || elapsedMs < 3000) {
   return res.json({ ok: true });
 }
 
@@ -20,6 +18,7 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+    data.formLoadedAt = formLoadedAt
 
   try {
     const response = await fetch('/contact', {
