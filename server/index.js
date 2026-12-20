@@ -13,7 +13,12 @@ app.post('/contact', (req, res) => {
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
+  const website = (req.body.website || '').trim();
 
+  if (website) {
+    return res.json({ok: true})
+  }
+  
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
@@ -25,3 +30,4 @@ app.post('/contact', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Calico Media site running at http://localhost:${PORT}`);
 });
+
